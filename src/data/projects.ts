@@ -10,6 +10,11 @@ export interface BenchmarkRow {
   note?: string;
 }
 
+export interface KeySourceFile {
+  label: string;
+  url: string;
+}
+
 export interface ProjectCaseStudy {
   slug: 'engram' | 'secure-file-share' | 'fairnet' | 'foobar' | 'zuma-ai';
   title: string;
@@ -34,7 +39,7 @@ export interface ProjectCaseStudy {
     screenshotPath: string;
   };
   techStack: string[];
-  keyFiles: string[];
+  keyFiles: KeySourceFile[];
 }
 
 export const PROJECTS: ProjectCaseStudy[] = [
@@ -119,14 +124,14 @@ db.save_index("data/book.bin")      # binary persistence`,
       'Ollama (llama3)',
     ],
     keyFiles: [
-      'include/VectorIndex.h',
-      'src/VectorIndex.cpp',
-      'src/engram_bindings.cpp',
-      'CmakeLists.txt',
-      'app.py',
-      'ingest_pdf.py',
-      'tests/test_core.cpp',
-      'tests/benchmark.py',
+      { label: 'include/VectorIndex.h', url: 'https://github.com/evyatarpaz/Engram/blob/main/include/VectorIndex.h' },
+      { label: 'src/VectorIndex.cpp', url: 'https://github.com/evyatarpaz/Engram/blob/main/src/VectorIndex.cpp' },
+      { label: 'src/engram_bindings.cpp', url: 'https://github.com/evyatarpaz/Engram/blob/main/src/engram_bindings.cpp' },
+      { label: 'CmakeLists.txt', url: 'https://github.com/evyatarpaz/Engram/blob/main/CmakeLists.txt' },
+      { label: 'app.py', url: 'https://github.com/evyatarpaz/Engram/blob/main/app.py' },
+      { label: 'ingest_pdf.py', url: 'https://github.com/evyatarpaz/Engram/blob/main/ingest_pdf.py' },
+      { label: 'tests/test_core.cpp', url: 'https://github.com/evyatarpaz/Engram/blob/main/tests/test_core.cpp' },
+      { label: 'tests/benchmark.py', url: 'https://github.com/evyatarpaz/Engram/blob/main/tests/benchmark.py' },
     ],
   },
   {
@@ -214,15 +219,15 @@ db.save_index("data/book.bin")      # binary persistence`,
       'Vanilla HTML/CSS/JS',
     ],
     keyFiles: [
-      'backend/upload_handler/app.py',
-      'backend/download_handler/app.py',
-      'infrastructure/main.tf',
-      'infrastructure/api.tf',
-      'infrastructure/iam.tf',
-      'infrastructure/cloudfront.tf',
-      'infrastructure/frontend.tf',
-      'frontend/index.html.tpl',
-      'frontend/script.js',
+      { label: 'backend/upload_handler/app.py', url: 'https://github.com/evyatarpaz/Secure-File-Share-Service/blob/main/backend/upload_handler/app.py' },
+      { label: 'backend/download_handler/app.py', url: 'https://github.com/evyatarpaz/Secure-File-Share-Service/blob/main/backend/download_handler/app.py' },
+      { label: 'infrastructure/main.tf', url: 'https://github.com/evyatarpaz/Secure-File-Share-Service/blob/main/infrastructure/main.tf' },
+      { label: 'infrastructure/api.tf', url: 'https://github.com/evyatarpaz/Secure-File-Share-Service/blob/main/infrastructure/api.tf' },
+      { label: 'infrastructure/iam.tf', url: 'https://github.com/evyatarpaz/Secure-File-Share-Service/blob/main/infrastructure/iam.tf' },
+      { label: 'infrastructure/cloudfront.tf', url: 'https://github.com/evyatarpaz/Secure-File-Share-Service/blob/main/infrastructure/cloudfront.tf' },
+      { label: 'infrastructure/frontend.tf', url: 'https://github.com/evyatarpaz/Secure-File-Share-Service/blob/main/infrastructure/frontend.tf' },
+      { label: 'frontend/index.html.tpl', url: 'https://github.com/evyatarpaz/Secure-File-Share-Service/blob/main/frontend/index.html.tpl' },
+      { label: 'frontend/script.js', url: 'https://github.com/evyatarpaz/Secure-File-Share-Service/blob/main/frontend/script.js' },
     ],
   },
   {
@@ -304,14 +309,14 @@ fairnet_history_cache  // user's saved graph summaries from MongoDB`,
       'Nodemailer',
     ],
     keyFiles: [
-      'Service/fair_flow_algorithm_server.py',
-      'Service/core/algorithm_controller.py',
-      'Service/algorithms/newton_dinkelbach.py',
-      'Service/algorithms/dual_chain.py',
-      'Service/algorithms/slack_compactor.py',
-      'Server/app.js',
-      'Front/my-app/src/pages/PlanPage.jsx',
-      'Front/my-app/src/pages/ResultsPage.jsx',
+      { label: 'Service/fair_flow_algorithm_server.py', url: 'https://github.com/evyatarpaz/FairNet/blob/main/Service/fair_flow_algorithm_server.py' },
+      { label: 'Service/core/algorithm_controller.py', url: 'https://github.com/evyatarpaz/FairNet/blob/main/Service/core/algorithm_controller.py' },
+      { label: 'Service/algorithms/newton_dinkelbach.py', url: 'https://github.com/evyatarpaz/FairNet/blob/main/Service/algorithms/newton_dinkelbach.py' },
+      { label: 'Service/algorithms/dual_chain.py', url: 'https://github.com/evyatarpaz/FairNet/blob/main/Service/algorithms/dual_chain.py' },
+      { label: 'Service/algorithms/slack_compactor.py', url: 'https://github.com/evyatarpaz/FairNet/blob/main/Service/algorithms/slack_compactor.py' },
+      { label: 'Server/app.js', url: 'https://github.com/evyatarpaz/FairNet/blob/main/Server/app.js' },
+      { label: 'Front/my-app/src/pages/PlanPage.jsx', url: 'https://github.com/evyatarpaz/FairNet/blob/main/Front/my-app/src/pages/PlanPage.jsx' },
+      { label: 'Front/my-app/src/pages/ResultsPage.jsx', url: 'https://github.com/evyatarpaz/FairNet/blob/main/Front/my-app/src/pages/ResultsPage.jsx' },
     ],
   },
   {
@@ -398,14 +403,14 @@ clientThread.detach();`,
       'Retrofit 2.9',
     ],
     keyFiles: [
-      'FooBar-BloomFilter/src/Tcp.cpp',
-      'FooBar-BloomFilter/src/BloomFilter.cpp',
-      'FooBar-BloomFilter/src/App.cpp',
-      'FooBar-BloomFilter/Dockerfile',
-      'FooBar-Server/app.js',
-      'FooBar-Server/services/posts.js',
-      'FooBar-Web/src/PostFeed/FeedPage/FeedPage.js',
-      'FooBar-Android-App/app/src/main/java/com/example/foobarpart2/db/AppDB.java',
+      { label: 'FooBar-BloomFilter/src/Tcp.cpp', url: 'https://github.com/evyatarpaz/bloomfilter-TCP-service/blob/main/src/Tcp.cpp' },
+      { label: 'FooBar-BloomFilter/src/BloomFilter.cpp', url: 'https://github.com/evyatarpaz/bloomfilter-TCP-service/blob/main/src/BloomFilter.cpp' },
+      { label: 'FooBar-BloomFilter/src/App.cpp', url: 'https://github.com/evyatarpaz/bloomfilter-TCP-service/blob/main/src/App.cpp' },
+      { label: 'FooBar-BloomFilter/Dockerfile', url: 'https://github.com/evyatarpaz/bloomfilter-TCP-service/blob/main/Dockerfile' },
+      { label: 'FooBar-Server/app.js', url: 'https://github.com/evyatarpaz/Foobar-server-Social-Media-Platform/blob/main/app.js' },
+      { label: 'FooBar-Server/services/posts.js', url: 'https://github.com/evyatarpaz/Foobar-server-Social-Media-Platform/blob/main/services/posts.js' },
+      { label: 'FooBar-Web/src/PostFeed/FeedPage/FeedPage.js', url: 'https://github.com/evyatarpaz/foobar-web-Social-Media-Platform/blob/main/src/PostFeed/FeedPage/FeedPage.js' },
+      { label: 'FooBar-Android-App/.../db/database/AppDB.java', url: 'https://github.com/evyatarpaz/Foobar-android-Social-Media-Platform/blob/main/app/src/main/java/com/example/foobarpart2/db/database/AppDB.java' },
     ],
   },
   {
@@ -478,13 +483,13 @@ epsilon  = 1.0 -> 0.01  # exponential exploration decay
     },
     techStack: ['Python 3', 'NumPy', 'Pandas', 'tabulate', 'Matplotlib', 'AIMA Search', 'Q-Learning'],
     keyFiles: [
-      'Ex1/ex1.py',
-      'Ex1/ex1_check.py',
-      'Ex2/ex2.py',
-      'Ex2/test_ex2.py',
-      'Zuma Game – Reinforcement Learning AI/ex3.py',
-      'Zuma Game – Reinforcement Learning AI/convert.py',
-      'Zuma Game – Reinforcement Learning AI/q_table50mr10_vector.txt',
+      { label: 'Ex1/ex1.py', url: 'https://github.com/evyatarpaz/Artificial_intelligence/blob/main/Ex1/ex1.py' },
+      { label: 'Ex1/ex1_check.py', url: 'https://github.com/evyatarpaz/Artificial_intelligence/blob/main/Ex1/ex1_check.py' },
+      { label: 'Ex2/ex2.py', url: 'https://github.com/evyatarpaz/Artificial_intelligence/blob/main/Ex2/ex2.py' },
+      { label: 'Ex2/test_ex2.py', url: 'https://github.com/evyatarpaz/Artificial_intelligence/blob/main/Ex2/test_ex2.py' },
+      { label: 'Zuma Game – Reinforcement Learning AI/ex3.py', url: 'https://github.com/evyatarpaz/Artificial_intelligence/blob/main/Zuma%20Game%20%E2%80%93%20Reinforcement%20Learning%20AI/ex3.py' },
+      { label: 'Zuma Game – Reinforcement Learning AI/convert.py', url: 'https://github.com/evyatarpaz/Artificial_intelligence/blob/main/Zuma%20Game%20%E2%80%93%20Reinforcement%20Learning%20AI/convert.py' },
+      { label: 'Zuma Game – Reinforcement Learning AI/q_table50mr10_vector.txt', url: 'https://github.com/evyatarpaz/Artificial_intelligence/blob/main/Zuma%20Game%20%E2%80%93%20Reinforcement%20Learning%20AI/q_table50mr10_vector.txt' },
     ],
   },
 ];

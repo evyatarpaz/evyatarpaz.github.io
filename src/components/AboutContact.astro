@@ -20,19 +20,19 @@ import { withBase } from '../lib/url';
         </div>
 
         <div class="mt-8 grid gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Education</div>
+          <div class="surface-card rounded-xl border p-4">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Education</div>
             <div class="mt-1 font-semibold text-white">{SITE.education.institution}</div>
-            <div class="text-xs text-zinc-400">{SITE.education.degree} · {SITE.education.period}</div>
+            <div class="text-xs text-zinc-300">{SITE.education.degree} · {SITE.education.period}</div>
             <div class="mt-2 font-mono text-xs text-emerald-300">
               GPA {SITE.education.gpa} · {SITE.education.highlights.join(' · ')}
             </div>
           </div>
 
-          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Military Service</div>
+          <div class="surface-card rounded-xl border p-4">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Military Service</div>
             <div class="mt-1 font-semibold text-white">{SITE.service.org}</div>
-            <div class="text-xs text-zinc-400">{SITE.service.role} · {SITE.service.period}</div>
+            <div class="text-xs text-zinc-300">{SITE.service.role} · {SITE.service.period}</div>
             <div class="mt-2 font-mono text-xs text-zinc-300">
               Structured security evaluations under tight timelines
             </div>
@@ -41,8 +41,8 @@ import { withBase } from '../lib/url';
       </div>
 
       <div id="contact" class="scroll-mt-24 lg:col-span-5">
-        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/45 p-6 sm:p-8">
-          <p class="font-mono text-xs font-medium uppercase tracking-widest text-emerald-400">
+        <div class="surface-card rounded-2xl border p-6 sm:p-8">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-sky-400">
             Contact
           </p>
           <h3 class="mt-2 text-2xl font-bold tracking-tight text-white">
@@ -68,7 +68,7 @@ import { withBase } from '../lib/url';
               class="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-600 hover:text-white"
             >
               <span>LinkedIn · /in/evyatar-paz</span>
-              <span aria-hidden="true" class="text-zinc-500">↗</span>
+              <span aria-hidden="true" class="text-zinc-400">↗</span>
             </a>
 
             <a
@@ -78,7 +78,7 @@ import { withBase } from '../lib/url';
               class="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-600 hover:text-white"
             >
               <span>GitHub · @evyatarpaz</span>
-              <span aria-hidden="true" class="text-zinc-500">↗</span>
+              <span aria-hidden="true" class="text-zinc-400">↗</span>
             </a>
 
             <a
@@ -87,7 +87,7 @@ import { withBase } from '../lib/url';
               class="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 font-mono text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white"
             >
               <span>Download EvyatarPaz_Resume.pdf</span>
-              <span aria-hidden="true" class="text-zinc-500">↓</span>
+              <span aria-hidden="true" class="text-zinc-400">↓</span>
             </a>
           </div>
         </div>

@@ -1,0 +1,153 @@
+---
+import type { ProjectCaseStudy } from '../data/projects';
+
+interface Props {
+  slug: ProjectCaseStudy['slug'];
+}
+
+const { slug } = Astro.props;
+---
+
+{slug === 'engram' && (
+  <div class="mt-4 rounded-xl border border-zinc-800 bg-zinc-950/80 p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+        Visual Speedup Comparison (100,000 × 128-dim vectors)
+      </span>
+      <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-300">
+        314.2× faster
+      </span>
+    </div>
+
+    <div class="mt-4 space-y-4">
+      <div>
+        <div class="flex items-baseline justify-between text-xs">
+          <span class="text-zinc-300">Python (NumPy / List baseline)</span>
+          <span class="font-mono text-zinc-300">1.0625s</span>
+        </div>
+        <div class="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-zinc-900">
+          <div class="h-full w-full rounded-full bg-zinc-700" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-baseline justify-between text-xs">
+          <span class="font-medium text-white">Engram (C++17 AVX2 + FMA)</span>
+          <span class="font-mono font-semibold text-emerald-300">0.0034s</span>
+        </div>
+        <div class="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-zinc-900">
+          <div class="h-full w-[6px] rounded-full bg-emerald-400" aria-hidden="true"></div>
+        </div>
+        <p class="mt-1.5 font-mono text-[11px] text-zinc-400">
+          Bar scaled linearly to baseline (0.32% of Python query time; minimum visible width applied).
+        </p>
+      </div>
+    </div>
+  </div>
+)}
+
+{slug === 'secure-file-share' && (
+  <div class="mt-4 grid gap-3 sm:grid-cols-3">
+    <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
+      <div class="font-mono text-[11px] font-semibold text-sky-400">01 · DIRECT UPLOAD</div>
+      <div class="mt-1 text-sm font-semibold text-white">300s S3 PUT URL</div>
+      <p class="mt-1 text-xs leading-relaxed text-zinc-400">
+        Browser uploads raw bytes straight to S3 — <span class="font-mono text-emerald-300">0 bytes</span> pass through Lambda or API Gateway.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.05] p-4">
+      <div class="font-mono text-[11px] font-semibold text-emerald-300">02 · FIRST DOWNLOAD</div>
+      <div class="mt-1 text-sm font-semibold text-white">Atomic State Lock</div>
+      <p class="mt-1 text-xs leading-relaxed text-zinc-300">
+        Single DynamoDB conditional update flips <span class="font-mono text-emerald-300">ACTIVE → DOWNLOADED</span> before issuing the GET URL.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
+      <div class="font-mono text-[11px] font-semibold text-sky-400">03 · REPLAY &amp; EXPIRY</div>
+      <div class="mt-1 text-sm font-semibold text-white">403 + 24h Purge</div>
+      <p class="mt-1 text-xs leading-relaxed text-zinc-400">
+        Concurrent or repeat link fetches return <span class="font-mono text-zinc-200">403 Forbidden</span>; S3 expires stored files after 24 hours.
+      </p>
+    </div>
+  </div>
+)}
+
+{slug === 'fairnet' && (
+  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
+      <div class="font-mono text-[11px] font-semibold text-zinc-400">CLASSIC MAX FLOW</div>
+      <div class="mt-1 text-sm font-semibold text-white">Throughput-First Routing</div>
+      <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+        Maximizes aggregate <span class="font-mono text-zinc-200">maxFlowValue</span> across the directed graph, even if critical edges are under-allocated or starved.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.05] p-4">
+      <div class="font-mono text-[11px] font-semibold text-emerald-300">FAIR INTEGRAL FLOW</div>
+      <div class="mt-1 text-sm font-semibold text-white">Balanced &amp; Guaranteed Routing</div>
+      <p class="mt-1.5 text-xs leading-relaxed text-zinc-300">
+        Computes integer allocations balancing <span class="font-mono text-emerald-300">efficiency %</span>, fairness spread, and optional minimum % guarantees on <span class="font-mono text-zinc-200">isCritical</span> edges.
+      </p>
+    </div>
+  </div>
+)}
+
+{slug === 'foobar' && (
+  <div class="mt-4 rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
+    <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+      End-to-End Post Validation Pipeline
+    </div>
+    <div class="mt-3 grid gap-2 sm:grid-cols-4">
+      <div class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
+        <div class="font-mono text-[10px] text-sky-400">CLIENTS</div>
+        <div class="mt-0.5 text-xs font-semibold text-white">Web &amp; Android</div>
+        <div class="mt-0.5 font-mono text-[10px] text-zinc-400">React 18 · Room MVVM</div>
+      </div>
+      <div class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
+        <div class="font-mono text-[10px] text-sky-400">HTTP / JWT :8080</div>
+        <div class="mt-0.5 text-xs font-semibold text-white">Express MVC API</div>
+        <div class="mt-0.5 font-mono text-[10px] text-zinc-400">Auth &amp; URL extraction</div>
+      </div>
+      <div class="rounded-lg border border-emerald-500/30 bg-emerald-500/[0.05] p-3">
+        <div class="font-mono text-[10px] text-emerald-300">RAW TCP :5555</div>
+        <div class="mt-0.5 text-xs font-semibold text-white">C++14 Bloom Filter</div>
+        <div class="mt-0.5 font-mono text-[10px] text-zinc-300">std::thread per socket</div>
+      </div>
+      <div class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
+        <div class="font-mono text-[10px] text-sky-400">PERSISTENCE</div>
+        <div class="mt-0.5 text-xs font-semibold text-white">MongoDB 6.3</div>
+        <div class="mt-0.5 font-mono text-[10px] text-zinc-400">Posts, Users &amp; Tokens</div>
+      </div>
+    </div>
+  </div>
+)}
+
+{slug === 'zuma-ai' && (
+  <div class="mt-4 grid gap-3 sm:grid-cols-3">
+    <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
+      <div class="font-mono text-[11px] font-semibold text-sky-400">STAGE 1 · Ex1</div>
+      <div class="mt-1 font-mono text-lg font-semibold text-white">37 Problems</div>
+      <p class="mt-1 text-xs text-zinc-400">
+        Deterministic A* &amp; GBFS with <span class="font-mono text-zinc-200">&lt;3</span> color pruning and state deduplication.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
+      <div class="font-mono text-[11px] font-semibold text-sky-400">STAGE 2 · Ex2</div>
+      <div class="mt-1 font-mono text-lg font-semibold text-white">23 Configs</div>
+      <p class="mt-1 text-xs text-zinc-400">
+        Exact expected-reward planning over probabilistic slip and pop outcomes.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.05] p-4">
+      <div class="font-mono text-[11px] font-semibold text-emerald-300">STAGE 3 · Ex3</div>
+      <div class="mt-1 font-mono text-lg font-semibold text-emerald-300">50M Episodes</div>
+      <p class="mt-1 text-xs text-zinc-300">
+        Compressed <span class="font-mono">uint8 .npz</span> policy loads in <span class="font-mono text-emerald-300">0.15s</span> with <span class="font-mono text-emerald-300">52.81</span> avg score.
+      </p>
+    </div>
+  </div>
+)}

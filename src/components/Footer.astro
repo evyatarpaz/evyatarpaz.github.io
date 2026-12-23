@@ -4,18 +4,18 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-zinc-800/80 py-8">
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6 lg:px-8">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-zinc-400 sm:flex-row sm:px-6 lg:px-8">
     <p class="font-mono">
       © {year} {SITE.name} · Built with Astro & Tailwind CSS
     </p>
     <div class="flex items-center gap-5 font-mono">
-      <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-200">
+      <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">
         GitHub
       </a>
-      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-200">
+      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">
         LinkedIn
       </a>
-      <a href={`mailto:${SITE.email}`} class="transition-colors hover:text-zinc-200">
+      <a href={`mailto:${SITE.email}`} class="transition-colors hover:text-white">
         Email
       </a>
     </div>
