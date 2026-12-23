@@ -1,0 +1,20 @@
+---
+import type { ProjectCaseStudy } from '../../data/projects';
+import EngramDiagram from './EngramDiagram.astro';
+import SecureShareDiagram from './SecureShareDiagram.astro';
+import FairNetDiagram from './FairNetDiagram.astro';
+import FooBarDiagram from './FooBarDiagram.astro';
+import ZumaAiDiagram from './ZumaAiDiagram.astro';
+
+interface Props {
+  slug: ProjectCaseStudy['slug'];
+}
+
+const { slug } = Astro.props;
+---
+
+{slug === 'engram' && <EngramDiagram />}
+{slug === 'secure-file-share' && <SecureShareDiagram />}
+{slug === 'fairnet' && <FairNetDiagram />}
+{slug === 'foobar' && <FooBarDiagram />}
+{slug === 'zuma-ai' && <ZumaAiDiagram />}

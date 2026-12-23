@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchitectureDiagram from '../../components/diagrams/ArchitectureDiagram.astro';
+import { PROJECTS, type ProjectCaseStudy } from '../../data/projects';
+import { withBase } from '../../lib/url';
+
+export function getStaticPaths() {
+  return PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectCaseStudy;
+}
+
+const { project } = Astro.props;
+const currentIndex = PROJECTS.findIndex((p) => p.slug === project.slug);
+const prevProject = currentIndex > 0 ? PROJECTS[currentIndex - 1] : null;
+const nextProject = currentIndex < PROJECTS.length - 1 ? PROJECTS[currentIndex + 1] : null;
+---
+
+<BaseLayout title={`${project.shortTitle} — Evyatar Paz`} description={project.tagline}>
+  <article class="mx-auto max-w-5xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+    <!-- Back Link -->
+    <a
+      href={withBase('/#projects')}
+      class="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 transition-colors hover:text-white"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Back to Projects</span>
+    </a>
+
+    <!-- Header -->
+    <header class="mt-8 border-b border-zinc-800/80 pb-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-mono text-xs text-sky-400">{project.category}</span>
+        <span class="rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-300">
+          {project.headlineMetric}
+        </span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+        {project.title}
+      </h1>
+
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+        {project.tagline}
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-white"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+          <span>View Source on GitHub</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {project.metrics.map((metric) => (
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/45 p-4">
+            <div class="font-mono text-lg font-semibold text-white sm:text-xl">
+              {metric.value}
+            </div>
+            <div class="mt-1 text-xs text-zinc-400">{metric.label}</div>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- 1. Problem & Solution -->
+    <section class="mt-12">
+      <h2 class="font-mono text-xs font-medium uppercase tracking-widest text-sky-400">
+        01 · Problem &amp; Solution
+      </h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/35 p-6">
+          <h3 class="text-base font-semibold text-white">The Problem</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">{project.problem}</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.04] p-6">
+          <h3 class="text-base font-semibold text-emerald-200">The Solution</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">{project.solution}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Architecture Diagram -->
+    <section class="mt-14">
+      <h2 class="font-mono text-xs font-medium uppercase tracking-widest text-sky-400">
+        02 · System Architecture
+      </h2>
+      <div class="mt-4 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-3 sm:p-5">
+        <ArchitectureDiagram slug={project.slug} />
+      </div>
+      <p class="mt-3 text-xs leading-relaxed text-zinc-400">
+        {project.architectureCaption}
+      </p>
+    </section>
+
+    <!-- 3. Key Engineering Decisions & Real Metrics -->
+    <section class="mt-14">
+      <h2 class="font-mono text-xs font-medium uppercase tracking-widest text-sky-400">
+        03 · Key Engineering Decisions
+      </h2>
+      <div class="mt-4 space-y-3">
+        {project.decisions.map((decision, idx) => (
+          <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/35 p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="flex items-center gap-3 text-base font-semibold text-white">
+                <span class="font-mono text-xs text-zinc-500">0{idx + 1}</span>
+                <span>{decision.title}</span>
+              </h3>
+              {decision.metric && (
+                <span class="rounded-md border border-zinc-700/80 bg-zinc-950 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                  {decision.metric}
+                </span>
+              )}
+            </div>
+            <p class="mt-2.5 pl-0 text-sm leading-relaxed text-zinc-400 sm:pl-7">
+              {decision.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. Visual Proof & Benchmark Output -->
+    <section class="mt-14">
+      <h2 class="font-mono text-xs font-medium uppercase tracking-widest text-sky-400">
+        04 · Visual Proof &amp; Benchmarks
+      </h2>
+      <div class="mt-4 rounded-2xl border border-zinc-800/90 bg-zinc-900/35 p-6">
+        <h3 class="text-base font-semibold text-white">{project.visualProof.title}</h3>
+        <p class="mt-1 text-xs leading-relaxed text-zinc-400">{project.visualProof.subtitle}</p>
+
+        {project.visualProof.rows && project.visualProof.tableHeaders && (
+          <div class="mt-5 overflow-x-auto rounded-xl border border-zinc-800">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-zinc-950/90 font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                <tr>
+                  <th class="px-4 py-3 font-medium">{project.visualProof.tableHeaders[0]}</th>
+                  <th class="px-4 py-3 font-medium">{project.visualProof.tableHeaders[1]}</th>
+                  <th class="px-4 py-3 font-medium">{project.visualProof.tableHeaders[2]}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-800/80 bg-zinc-900/30">
+                {project.visualProof.rows.map((row) => (
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-zinc-100">{row.label}</td>
+                    <td class="px-4 py-3 font-mono text-emerald-300">{row.value}</td>
+                    <td class="px-4 py-3 text-zinc-400">{row.note ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {project.visualProof.snippet && (
+          <div class="mt-5 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+            {project.visualProof.snippetTitle && (
+              <div class="border-b border-zinc-800/80 px-4 py-2 font-mono text-[11px] text-zinc-500">
+                {project.visualProof.snippetTitle}
+              </div>
+            )}
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-200"><code>{project.visualProof.snippet}</code></pre>
+          </div>
+        )}
+
+        <!-- Drop-in screenshot / GIF placeholder frame -->
+        <div class="mt-5 rounded-xl border border-dashed border-zinc-700/80 bg-zinc-950/60 p-6 text-center">
+          <div class="font-mono text-xs text-zinc-400">
+            Media Slot · Screenshot / Demo GIF
+          </div>
+          <p class="mt-1.5 text-xs text-zinc-500">
+            Drop an image at <code class="rounded bg-zinc-900 px-1.5 py-0.5 text-zinc-300">public{project.visualProof.screenshotPath}</code> to showcase live UI, terminal output, or benchmark plots here.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tech Stack, Key Files & Repository Link -->
+    <section class="mt-14">
+      <h2 class="font-mono text-xs font-medium uppercase tracking-widest text-sky-400">
+        05 · Tech Stack &amp; Repository Layout
+      </h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/35 p-6">
+          <h3 class="text-sm font-semibold text-white">Technologies Used</h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {project.techStack.map((tech) => (
+              <li class="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 font-mono text-xs text-zinc-200">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/35 p-6">
+          <h3 class="text-sm font-semibold text-white">Key Source Files</h3>
+          <ul class="mt-3 space-y-1.5 font-mono text-xs text-zinc-300">
+            {project.keyFiles.map((file) => (
+              <li class="truncate">
+                <span class="text-zinc-600">→ </span>
+                {file}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prev / Next Case Study Navigation -->
+    <nav
+      aria-label="Case study pagination"
+      class="mt-16 flex flex-col gap-3 border-t border-zinc-800/80 pt-8 sm:flex-row sm:justify-between"
+    >
+      {prevProject ? (
+        <a
+          href={withBase(`/projects/${prevProject.slug}/`)}
+          class="rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 transition-colors hover:border-zinc-600"
+        >
+          <div class="font-mono text-[11px] text-zinc-500">← Previous</div>
+          <div class="mt-0.5 text-sm font-semibold text-white">{prevProject.shortTitle}</div>
+        </a>
+      ) : <div />}
+
+      {nextProject && (
+        <a
+          href={withBase(`/projects/${nextProject.slug}/`)}
+          class="rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-right transition-colors hover:border-zinc-600 sm:ml-auto"
+        >
+          <div class="font-mono text-[11px] text-zinc-500">Next →</div>
+          <div class="mt-0.5 text-sm font-semibold text-white">{nextProject.shortTitle}</div>
+        </a>
+      )}
+    </nav>
+  </article>
+</BaseLayout>

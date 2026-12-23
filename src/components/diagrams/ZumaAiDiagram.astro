@@ -1,0 +1,43 @@
+<svg viewBox="0 0 820 260" class="w-full h-auto" role="img" aria-label="Zuma AI three-stage progression diagram">
+  <defs>
+    <marker id="ai-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717a" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="260" rx="14" fill="#09090b" />
+
+  <!-- Stage 1 -->
+  <rect x="30" y="38" width="224" height="184" rx="10" fill="#18181b" stroke="#3f3f46" />
+  <text x="142" y="64" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">STAGE 1 · Ex1</text>
+  <text x="142" y="86" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Classical Search</text>
+  <text x="142" y="112" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">State: (line, ammo)</text>
+  <text x="142" y="130" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">A* &amp; GBFS (AIMA)</text>
+  <text x="142" y="148" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">&lt;3 color pruning + seen</text>
+  <rect x="52" y="168" width="180" height="32" rx="6" fill="#09090b" stroke="#27272a" />
+  <text x="142" y="188" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">37 benchmark problems</text>
+
+  <!-- Stage 2 -->
+  <rect x="298" y="38" width="224" height="184" rx="10" fill="#18181b" stroke="#3f3f46" />
+  <text x="410" y="64" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">STAGE 2 · Ex2</text>
+  <text x="410" y="86" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Stochastic Planning</text>
+  <text x="410" y="112" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">chosen_action_prob (slip)</text>
+  <text x="410" y="130" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">color_pop_prob &amp; rewards</text>
+  <text x="410" y="148" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">Exact expected-reward sum</text>
+  <rect x="320" y="168" width="180" height="32" rx="6" fill="#09090b" stroke="#27272a" />
+  <text x="410" y="188" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">23 stochastic configs</text>
+
+  <!-- Stage 3 -->
+  <rect x="566" y="38" width="224" height="184" rx="10" fill="#18181b" stroke="#10b981" stroke-opacity="0.6" />
+  <text x="678" y="64" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">STAGE 3 · Ex3</text>
+  <text x="678" y="86" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Tabular Q-Learning</text>
+  <text x="678" y="112" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">Base-4 state_to_index</text>
+  <text x="678" y="130" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">50M episodes · α=0.15 γ=0.95</text>
+  <text x="678" y="148" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">uint8 .npz greedy policy</text>
+  <rect x="588" y="168" width="180" height="32" rx="6" fill="#09090b" stroke="#10b981" stroke-opacity="0.4" />
+  <text x="678" y="188" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">0.15s load · 52.81 avg</text>
+
+  <!-- Arrows -->
+  <line x1="254" y1="130" x2="294" y2="130" stroke="#71717a" stroke-width="1.5" marker-end="url(#ai-arrow)" />
+  <line x1="522" y1="130" x2="562" y2="130" stroke="#71717a" stroke-width="1.5" marker-end="url(#ai-arrow)" />
+</svg>

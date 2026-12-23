@@ -1,0 +1,37 @@
+---
+import { SITE } from '../data/site';
+import { withBase } from '../lib/url';
+---
+
+<header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a
+      href={withBase('/')}
+      class="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-zinc-100 transition-colors hover:text-white"
+    >
+      <span class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-zinc-700/80 bg-zinc-900 text-xs text-emerald-400">
+        EP
+      </span>
+      <span>{SITE.monogram}</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-7 text-sm text-zinc-400 sm:flex">
+      <a href={withBase('/#projects')} class="transition-colors hover:text-zinc-100">Projects</a>
+      <a href={withBase('/#stack')} class="transition-colors hover:text-zinc-100">Tech Stack</a>
+      <a href={withBase('/#about')} class="transition-colors hover:text-zinc-100">About</a>
+      <a href={withBase('/#contact')} class="transition-colors hover:text-zinc-100">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href={withBase(SITE.cvPath)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-900 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:bg-zinc-800 hover:text-white"
+      >
+        <span>CV</span>
+        <span class="text-zinc-400">PDF</span>
+      </a>
+    </div>
+  </div>
+</header>

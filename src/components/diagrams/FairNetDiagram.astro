@@ -1,0 +1,56 @@
+<svg viewBox="0 0 820 310" class="w-full h-auto" role="img" aria-label="FairNet three-tier architecture diagram">
+  <defs>
+    <marker id="fn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717a" />
+    </marker>
+    <marker id="fn-arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="310" rx="14" fill="#09090b" />
+
+  <!-- Tier 1: React Frontend -->
+  <rect x="34" y="42" width="214" height="148" rx="10" fill="#18181b" stroke="#38bdf8" stroke-opacity="0.6" />
+  <text x="141" y="70" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">TIER 1 · FRONTEND</text>
+  <text x="141" y="92" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">React 19 + Vite 7</text>
+  <text x="141" y="114" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">@xyflow/react canvas</text>
+  <text x="141" y="131" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">PlanPage · ResultsPage</text>
+  <text x="141" y="148" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">Utilization SVG + Auto-fit</text>
+  <text x="141" y="170" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9">localStorage draft &amp; snapshot</text>
+
+  <!-- Tier 2: Express API -->
+  <rect x="303" y="42" width="214" height="148" rx="10" fill="#18181b" stroke="#3f3f46" />
+  <text x="410" y="70" text-anchor="middle" fill="#e4e4e7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">TIER 2 · API SERVER</text>
+  <text x="410" y="92" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Node.js + Express 5</text>
+  <text x="410" y="114" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">/api/auth (JWT + OAuth)</text>
+  <text x="410" y="131" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">/api/graph (CRUD)</text>
+  <text x="410" y="148" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">/api/flow/maxflow</text>
+  <text x="410" y="164" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">/api/flow/fairflow[/guaranteed]</text>
+
+  <!-- Tier 3: Python Engine -->
+  <rect x="572" y="42" width="214" height="196" rx="10" fill="#18181b" stroke="#10b981" stroke-opacity="0.6" />
+  <text x="679" y="70" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">TIER 3 · SOLVER (:5001)</text>
+  <text x="679" y="92" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Python Flow Engine</text>
+  <text x="679" y="116" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">• auxiliary_network.py</text>
+  <text x="679" y="133" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">• bound_tightening.py</text>
+  <text x="679" y="150" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">• dual_chain.py</text>
+  <text x="679" y="167" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">• newton_dinkelbach.py</text>
+  <text x="679" y="184" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">• flow_with_lower_bounds.py</text>
+  <text x="679" y="201" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">• f_dec_min_checker.py</text>
+  <text x="679" y="218" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">• slack_compactor.py</text>
+
+  <!-- MongoDB -->
+  <rect x="303" y="226" width="214" height="58" rx="10" fill="#18181b" stroke="#3f3f46" />
+  <text x="410" y="250" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">MongoDB 6.19 (Mongoose)</text>
+  <text x="410" y="268" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">Users · Tokens · Graphs · Flows</text>
+
+  <!-- Connectors -->
+  <line x1="248" y1="116" x2="299" y2="116" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#fn-arrow-sky)" marker-start="url(#fn-arrow-sky)" />
+  <text x="275" y="106" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9">REST/JSON</text>
+
+  <line x1="517" y1="116" x2="568" y2="116" stroke="#71717a" stroke-width="1.5" marker-end="url(#fn-arrow)" marker-start="url(#fn-arrow)" />
+  <text x="544" y="106" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9">HTTP</text>
+
+  <line x1="410" y1="190" x2="410" y2="222" stroke="#71717a" stroke-width="1.5" marker-end="url(#fn-arrow)" marker-start="url(#fn-arrow)" />
+</svg>
